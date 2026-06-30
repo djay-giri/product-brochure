@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wise Neosco DFMD — Bi-Fold Brochure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#33425a; --navy-d:#26313f; --gold:#bfa06a; --gold-l:#d8c39a;
+    --muted:#6c7382; --soft:#f5f2ea; --line:#e6ddcb;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#e7e9ee;font-family:'Inter',sans-serif;color:var(--navy-d);
+    display:flex;flex-direction:column;align-items:center;padding:28px 12px 60px}
+
+  .bar{position:sticky;top:0;z-index:20;display:flex;gap:10px;align-items:center;
+    background:var(--navy-d);color:#fff;padding:12px 18px;border-radius:14px;margin-bottom:24px;
+    box-shadow:0 10px 30px rgba(38,49,63,.3);flex-wrap:wrap;max-width:96vw}
+  .bar b{font-family:'Barlow Condensed';font-size:17px;letter-spacing:.5px}
+  .bar span{opacity:.75;font-size:12.5px}
+  .bar button{margin-left:auto;background:var(--gold);border:0;color:var(--navy-d);font-weight:700;
+    font-family:'Barlow Condensed';font-size:15px;letter-spacing:.5px;padding:10px 22px;border-radius:9px;cursor:pointer}
+  .bar button:active{transform:translateY(1px)}
+  .label{align-self:flex-start;font-family:'Barlow Condensed';font-weight:600;color:#5b6470;
+    font-size:14px;margin:6px 0 8px;letter-spacing:.5px;text-transform:uppercase}
+
+  /* A4 landscape sheet */
+  .page{width:297mm;height:210mm;background:#fff;position:relative;display:flex;overflow:hidden;
+    box-shadow:0 18px 60px rgba(38,49,63,.22);border-radius:4px;margin-bottom:30px}
+  .panel{width:148.5mm;height:210mm;position:relative;overflow:hidden;padding:14mm 13mm}
+  .fold{position:absolute;top:0;bottom:0;left:148.5mm;width:0;border-left:1px dashed rgba(38,49,63,.3);z-index:9}
+  .foldtag{position:absolute;top:6px;left:148.5mm;transform:translateX(-50%);font-size:9px;
+    letter-spacing:1px;color:#8a8f99;background:#fff;padding:1px 6px;z-index:9;text-transform:uppercase}
+
+  h1,h2,h3,h4{font-family:'Barlow Condensed';letter-spacing:.3px}
+  .gold{color:var(--gold)}
+
+  /* ============ FRONT COVER ============ */
+  .cover{background:var(--navy);color:#fff;display:flex;flex-direction:column}
+  .stripes{position:absolute;top:0;bottom:0;right:0;width:46%;z-index:0;display:flex;gap:7px;justify-content:flex-end;opacity:.5}
+  .stripes i{width:13px;background:linear-gradient(var(--navy-d),var(--gold));display:block}
+  .cover>*{position:relative;z-index:2}
+  .wn{font-family:'Barlow Condensed';font-weight:700;font-size:30px;letter-spacing:1px;line-height:.9}
+  .wn .i{color:var(--gold)}
+  .wn small{display:block;font-size:11px;letter-spacing:7px;font-weight:600;color:var(--gold-l);margin-top:2px}
+  .device{margin:auto 0 0;font-size:13px}
+  .cover h1{font-size:74px;line-height:.82;margin-top:auto;letter-spacing:1px}
+  .cover .ptitle{font-weight:300;font-size:27px;font-family:'Barlow Condensed';color:#dfe4ec;margin-top:6px}
+  .cover .tagline{font-size:12.5px;color:#c4ccd8;line-height:1.55;margin-top:16px;max-width:34ch}
+  .badges{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+  .badges span{border:1px solid rgba(216,195,154,.6);color:var(--gold-l);font-family:'Barlow Condensed';
+    font-weight:600;font-size:12px;letter-spacing:1px;padding:4px 11px;border-radius:30px}
+  .cover .web{margin-top:18px;font-size:12px;letter-spacing:1px;color:var(--gold-l)}
+
+  /* ============ BACK PANEL ============ */
+  .back{background:var(--soft);display:flex;flex-direction:column}
+  .back .blk{font-family:'Barlow Condensed';font-weight:700;font-size:20px;color:var(--gold);
+    letter-spacing:1px;margin:0 0 6px;text-transform:uppercase}
+  .back h4{font-size:14.5px;color:var(--navy);margin-bottom:1px}
+  .back p{font-size:11.5px;line-height:1.45;color:#55606e;margin-bottom:9px}
+  .office{margin-bottom:13px}
+  .ideal{margin-top:auto;border-top:1px solid var(--line);padding-top:12px}
+  .ideal .lab{font-family:'Barlow Condensed';font-weight:600;font-size:13px;color:var(--navy);
+    letter-spacing:1px;text-transform:uppercase;margin-bottom:7px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chips span{background:var(--navy);color:#fff;font-size:11px;padding:4px 10px;border-radius:5px;font-weight:500}
+  .qrwrap{display:flex;align-items:center;gap:12px;margin-top:13px}
+  .qr{width:70px;height:70px;flex:0 0 auto;border:3px solid var(--navy);border-radius:8px;
+    background:repeating-linear-gradient(45deg,var(--navy-d) 0 5px,#fff 5px 10px)}
+  .qrwrap div{font-family:'Barlow Condensed';font-weight:600;font-size:13px;color:var(--navy);letter-spacing:.5px}
+  .disc{font-size:9px;color:#9aa0aa;margin-top:11px;line-height:1.4}
+
+  /* ============ INSIDE ============ */
+  .eyebrow{display:inline-block;background:var(--gold);color:#fff;font-family:'Barlow Condensed';
+    font-weight:600;font-size:12px;letter-spacing:2px;text-transform:uppercase;padding:4px 12px;border-radius:4px;margin-bottom:11px}
+  .inside h2{font-size:28px;line-height:1;color:var(--navy);margin-bottom:11px}
+  .inside p.lead{font-size:11.5px;line-height:1.55;color:#55606e;margin-bottom:7px}
+  .subhd{font-family:'Barlow Condensed';font-weight:700;font-size:18px;color:var(--navy);
+    letter-spacing:.5px;margin:16px 0 9px;padding-bottom:5px;border-bottom:2px solid var(--gold);display:inline-block}
+
+  .hl{list-style:none;columns:2;column-gap:16px}
+  .hl li{font-size:11px;line-height:1.35;color:#454f5c;margin-bottom:8px;padding-left:15px;position:relative;break-inside:avoid}
+  .hl li::before{content:"";position:absolute;left:0;top:5px;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+
+  .feat li{list-style:none;font-size:11px;line-height:1.4;color:#55606e;margin-bottom:8px;padding-left:15px;position:relative}
+  .feat li::before{content:"";position:absolute;left:0;top:5px;width:7px;height:7px;border-radius:2px;background:var(--navy)}
+  .feat b{color:var(--navy);font-family:'Inter';font-weight:700}
+
+  table.spec{width:100%;border-collapse:collapse;margin-top:4px}
+  table.spec td{font-size:10.3px;padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.3}
+  table.spec tr td:first-child{font-weight:700;color:var(--navy);width:42%;background:var(--soft)}
+  table.spec tr td:last-child{color:#55606e}
+
+  [contenteditable]:focus{outline:2px dashed var(--gold);outline-offset:2px;border-radius:3px}
+  .cover [contenteditable]:focus{outline-color:var(--gold-l)}
+
+  @media print{
+    @page{size:A4 landscape;margin:0}
+    body{background:#fff;padding:0}
+    .bar,.label{display:none}
+    .page{box-shadow:none;border-radius:0;margin:0;page-break-after:always}
+    .page:last-child{page-break-after:auto}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+  <div class="bar">
+    <b>DFMD · Bi-Fold (2-Panel)</b>
+    <span>A4 landscape · 2 sheets, print double-sided (flip on short edge) · fold down the center · click any text to edit</span>
+    <button onclick="window.print()">⬇ Print / Save PDF</button>
+  </div>
+
+  <!-- ===== OUTSIDE: back panel | front cover ===== -->
+  <div class="label">Outside — left = back panel · right = front cover</div>
+  <div class="page">
+    <div class="fold"></div><div class="foldtag">fold</div>
+
+    <!-- BACK PANEL -->
+    <div class="panel back">
+      <div class="blk" contenteditable>Korea</div>
+      <div class="office">
+        <h4 contenteditable>Head Office</h4>
+        <p contenteditable>150, Jojeong-daero, Hanam-si, Gyeonggi-do, Korea<br>Tel: +82 31 790 1390 · www.neosco.co.kr</p>
+      </div>
+      <div class="office">
+        <h4 contenteditable>Research Laboratory</h4>
+        <p contenteditable>Hoegokri 43, Seorak-myeon, Gapyeong-gun, Gyeonggi-do, Korea · Fax: +82 31 790 1390</p>
+      </div>
+
+      <div class="blk" contenteditable>India</div>
+      <div class="office">
+        <h4 contenteditable>Head Office</h4>
+        <p contenteditable>Plot No. 24, Ecotech 6, Near Bhati Chowk, Kasna, Greater Noida, U.P. 201310, India<br>Tel: +91 120 690 9565 · info@wiseneoscoindia.co · www.wiseneoscoindia.com</p>
+      </div>
+
+      <div class="qrwrap">
+        <div class="qr"></div>
+        <div contenteditable>Scan code to<br>view product</div>
+      </div>
+
+      <div class="ideal">
+        <div class="lab" contenteditable>The ideal solution for</div>
+        <div class="chips">
+          <span contenteditable>Defence</span><span contenteditable>Airports</span><span contenteditable>Railways</span>
+          <span contenteditable>Tourist Sites</span><span contenteditable>Malls</span>
+        </div>
+        <div class="disc" contenteditable>Disclaimer: All pictures shown are for illustration purposes only. Actual product may vary due to product enhancement.</div>
+      </div>
+    </div>
+
+    <!-- FRONT COVER -->
+    <div class="panel cover">
+      <div class="stripes"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="wn" contenteditable>W<span class="i">I</span>SE<small>NEOSCO</small></div>
+      <div class="device" style="color:var(--gold-l);font-weight:600;letter-spacing:2px;margin-top:auto" contenteditable>SECURITY SCREENING</div>
+      <h1 contenteditable>DFMD</h1>
+      <div class="ptitle" contenteditable>Door Frame Metal Detector</div>
+      <p class="tagline" contenteditable>Korea-based OEM since 2001 — high-sensitivity walk-through metal detection for the world's most secure environments.</p>
+      <div class="badges">
+        <span contenteditable>Accuracy</span><span contenteditable>Eco</span><span contenteditable>Service</span>
+        <span contenteditable>CE</span><span contenteditable>IP</span>
+      </div>
+      <div class="web" contenteditable>www.wiseneoscoindia.com</div>
+    </div>
+  </div>
+
+  <!-- ===== INSIDE: spread ===== -->
+  <div class="label">Inside — spread (prints on the reverse)</div>
+  <div class="page">
+    <div class="fold"></div><div class="foldtag">fold</div>
+
+    <!-- INSIDE LEFT -->
+    <div class="panel inside">
+      <div class="eyebrow" contenteditable>Overview</div>
+      <h2 contenteditable>What is a Door Frame Metal Detector?</h2>
+      <p class="lead" contenteditable>The DFMD is an electronic security device that detects metal objects carried by individuals passing through its aperture — used across airports, government buildings, schools and other high-security facilities.</p>
+      <p class="lead" contenteditable>It emits an electromagnetic field that detects any metallic object on a person's body. When metal is detected, visual and audible alarms are triggered so security personnel can investigate — an essential tool for keeping dangerous items out of secure locations.</p>
+
+      <div class="subhd" contenteditable>Highlights</div>
+      <ul class="hl">
+        <li contenteditable>High-sensitivity metal detection sensors</li>
+        <li contenteditable>Accurate, reliable detection</li>
+        <li contenteditable>Durable metal frame construction</li>
+        <li contenteditable>User-friendly interface</li>
+        <li contenteditable>Adjustable detection sensitivity</li>
+        <li contenteditable>Visual & audible alarm types</li>
+        <li contenteditable>Efficient power usage</li>
+        <li contenteditable>Low maintenance, cost-effective</li>
+        <li contenteditable>Compatible with a range of power supplies</li>
+      </ul>
+    </div>
+
+    <!-- INSIDE RIGHT -->
+    <div class="panel inside">
+      <div class="eyebrow" contenteditable>Key Features</div>
+      <ul class="feat">
+        <li contenteditable><b>6 Detecting Zones</b> — overlapping zones pinpoint target metal instantly.</li>
+        <li contenteditable><b>Blind-Spot Detection</b> — four emitters eliminate every blind spot.</li>
+        <li contenteditable><b>Adjustable Sensitivity</b> — tune each zone from 0 to 255.</li>
+        <li contenteditable><b>Statistics</b> — counts passed examinees and alarm events.</li>
+        <li contenteditable><b>Parallel Operation</b> — run units side by side for large crowds.</li>
+        <li contenteditable><b>Human Safe</b> — safe for pacemakers, pregnant women & tapes.</li>
+        <li contenteditable><b>20-Minute Install</b> — integrated, tool-light assembly.</li>
+        <li contenteditable><b>Password Protected</b> — authorized operators only.</li>
+      </ul>
+
+      <div class="subhd" contenteditable>Specifications</div>
+      <table class="spec">
+        <tr><td contenteditable>Model</td><td contenteditable>WN DFMD — 16 / 18 / 24 / 32 Zone</td></tr>
+        <tr><td contenteditable>Detection Zones</td><td contenteditable>6 / 18 / 24 / 32 (model dependent), high sensitivity</td></tr>
+        <tr><td contenteditable>Control Panel</td><td contenteditable>Digital control panel with touch display</td></tr>
+        <tr><td contenteditable>Power Supply</td><td contenteditable>220V AC, 50Hz</td></tr>
+        <tr><td contenteditable>Operating Temp.</td><td contenteditable>-20°C to +65°C</td></tr>
+        <tr><td contenteditable>Humidity</td><td contenteditable>Up to 95% non-condensing</td></tr>
+        <tr><td contenteditable>Alarm Types</td><td contenteditable>Visual & audible, optional remote alarm</td></tr>
+        <tr><td contenteditable>Passage Clearance</td><td contenteditable>2000(H) × 700(W) × 550(D) mm ±5%</td></tr>
+        <tr><td contenteditable>External Dim.</td><td contenteditable>2200(H) × 820(W) × 550(D) mm ±5%</td></tr>
+      </table>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SGP — Z-Fold & Gate-Fold Brochure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#15103a; --violet:#6d28d9; --magenta:#db2777; --orange:#ff8a00;
+    --yellow:#ffd166; --muted:#6b6794;
+    --grad:linear-gradient(135deg,#6d28d9 0%,#db2777 55%,#ff8a00 110%);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#edeaf6;font-family:'Inter',sans-serif;color:var(--ink);
+    display:flex;flex-direction:column;align-items:center;padding:28px 12px 60px}
+  .bar{position:sticky;top:0;z-index:20;display:flex;gap:10px;align-items:center;
+    background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;margin-bottom:24px;
+    box-shadow:0 10px 30px rgba(21,16,58,.25);flex-wrap:wrap;max-width:96vw}
+  .bar b{font-family:'Space Grotesk';font-size:15px}
+  .bar span{opacity:.7;font-size:12.5px}
+  .bar .btns{margin-left:auto;display:flex;gap:8px}
+  .bar button{background:var(--grad);border:0;color:#fff;font-weight:700;
+    font-family:'Space Grotesk';padding:10px 16px;border-radius:10px;cursor:pointer;font-size:13px}
+  .secttl{align-self:flex-start;font-family:'Space Grotesk';font-weight:700;font-size:20px;
+    margin:18px 0 6px;color:var(--ink)}
+  .label{align-self:flex-start;font-family:'Space Grotesk';font-weight:600;color:var(--muted);
+    font-size:13px;margin:6px 0 8px;letter-spacing:.4px}
+
+  .page{width:297mm;height:210mm;background:#fff;position:relative;display:flex;overflow:hidden;
+    box-shadow:0 18px 60px rgba(21,16,58,.2);border-radius:4px;margin-bottom:30px}
+  .p{height:210mm;position:relative;overflow:hidden;padding:14mm 10mm}
+  .fold{position:absolute;top:0;bottom:0;width:0;border-left:1px dashed rgba(21,16,58,.3);z-index:9}
+  .foldtag{position:absolute;top:6px;transform:translateX(-50%);font-size:9px;letter-spacing:1px;
+    color:var(--muted);background:#fff;padding:1px 6px;z-index:9;text-transform:uppercase}
+
+  h1,h2,h3,h4{font-family:'Space Grotesk'}
+  .blob{position:absolute;border-radius:50%;z-index:0}
+
+  /* shared content styles */
+  .eyebrow{display:inline-block;background:rgba(109,40,217,.1);color:var(--violet);
+    font-weight:700;font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;
+    padding:5px 11px;border-radius:30px;margin-bottom:12px}
+  .hl{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .svc{display:flex;gap:10px;margin-bottom:13px}
+  .svc .ic{flex:0 0 auto;width:34px;height:34px;border-radius:10px;background:var(--grad);color:#fff;
+    display:grid;place-items:center;font-size:15px}
+  .svc h4{font-size:13.5px;margin-bottom:2px}
+  .svc p{font-size:11px;color:var(--muted);line-height:1.45}
+
+  .cover{background:var(--ink);color:#fff;display:flex;flex-direction:column}
+  .cover .blob{width:280px;height:280px;background:var(--grad);top:-110px;right:-90px}
+  .cover>*{position:relative;z-index:2}
+  .cover .logo{width:40px;height:40px;border-radius:11px;background:#fff;color:var(--ink);
+    display:grid;place-items:center;font-weight:700;font-size:18px}
+  .cover h1{font-size:30px;line-height:1.06;letter-spacing:-.8px;margin-top:auto}
+  .cover .sub{color:#cfc8f0;font-size:12px;line-height:1.6;margin-top:10px}
+  .cover .foot{margin-top:18px;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--yellow)}
+
+  .gradp{background:var(--grad);color:#fff;display:flex;flex-direction:column;justify-content:center}
+  .gradp .big{font-size:26px;line-height:1.07;letter-spacing:-.4px}
+  .gradp p{font-size:12px;line-height:1.55;margin-top:10px;opacity:.95}
+
+  .soft{background:#f6f3fd}
+  .soft h2,.in h2{font-size:20px;line-height:1.1;margin-bottom:10px}
+  .lead{font-size:12px;line-height:1.6;color:#48446e;margin-bottom:14px}
+  .contact{font-size:12px;line-height:1.7;color:#48446e}
+  .contact .row{display:flex;gap:8px;align-items:center;margin-bottom:7px}
+  .contact .k{width:26px;height:26px;border-radius:8px;background:var(--grad);color:#fff;
+    display:grid;place-items:center;font-size:12px;flex:0 0 auto}
+  .qr{width:74px;height:74px;border-radius:10px;
+    background:repeating-linear-gradient(45deg,var(--ink) 0 5px,#fff 5px 10px);margin-top:14px;opacity:.85}
+
+  [contenteditable]:focus{outline:2px dashed var(--magenta);outline-offset:2px;border-radius:3px}
+  .cover [contenteditable]:focus,.gradp [contenteditable]:focus{outline-color:#fff}
+
+  /* print scoping */
+  .printscope{display:contents}
+  @media print{
+    @page{size:A4 landscape;margin:0}
+    body{background:#fff;padding:0}
+    .bar,.label,.secttl{display:none}
+    .page{box-shadow:none;border-radius:0;margin:0;page-break-after:always}
+    body.only-z .gate, body.only-gate .zf{display:none}
+  }
+</style>
+</head>
+<body>
+  <div class="bar">
+    <b>Z-Fold & Gate-Fold</b>
+    <span>A4 landscape · double-sided · click any text to edit</span>
+    <div class="btns">
+      <button onclick="printOnly('z')">⬇ Print Z-Fold</button>
+      <button onclick="printOnly('gate')">⬇ Print Gate-Fold</button>
+    </div>
+  </div>
+
+  <!-- =================== Z-FOLD =================== -->
+  <div class="secttl">Z-Fold · 3 equal panels (accordion)</div>
+
+  <div class="zf">
+    <div class="label">OUTSIDE  —  panel 1 = FRONT COVER (right) · accordion / zig-zag fold</div>
+    <div class="page">
+      <div class="fold" style="left:99mm"></div><div class="fold" style="left:198mm"></div>
+      <div class="foldtag" style="left:99mm">fold</div><div class="foldtag" style="left:198mm">fold</div>
+
+      <div class="p soft" style="width:99mm;display:flex;flex-direction:column">
+        <h2 contenteditable>Get in touch</h2>
+        <div class="contact">
+          <div class="row"><span class="k">✉</span><span contenteditable>marketing@sgp-india.com</span></div>
+          <div class="row"><span class="k">🌐</span><span contenteditable>www.sgp-india.com</span></div>
+          <div class="row"><span class="k">📍</span><span contenteditable>Kadubeesanahalli, Bengaluru 560103</span></div>
+        </div>
+        <div class="qr" style="margin-top:auto"></div>
+      </div>
+
+      <div class="p gradp" style="width:99mm">
+        <div class="big" contenteditable>Seed. Scale. Succeed.</div>
+        <p contenteditable>Dedicated cross-functional teams that accelerate your growth — without the overhead.</p>
+      </div>
+
+      <div class="p cover" style="width:99mm">
+        <div class="blob"></div>
+        <div class="logo" contenteditable>S</div>
+        <h1 contenteditable>Dedicated teams. Real growth.</h1>
+        <p class="sub" contenteditable>R&amp;D · Success · Sales · Marketing · Finance — by SGP India.</p>
+        <div class="foot" contenteditable>SGP India · Brochure</div>
+      </div>
+    </div>
+
+    <div class="label">INSIDE  —  reads left → right</div>
+    <div class="page">
+      <div class="fold" style="left:99mm"></div><div class="fold" style="left:198mm"></div>
+      <div class="foldtag" style="left:99mm">fold</div><div class="foldtag" style="left:198mm">fold</div>
+
+      <div class="p" style="width:99mm">
+        <div class="eyebrow" contenteditable>Who we are</div>
+        <h2 contenteditable>A partner that <span class="hl">scales with you.</span></h2>
+        <p class="lead" contenteditable>SGP India seeds and scales world-class teams for the portfolio companies of Software Growth Partners and the broader market.</p>
+        <div class="svc"><div class="ic" contenteditable>⚙️</div><div><h4 contenteditable>R&amp;D & Engineering</h4><p contenteditable>Built to your stack.</p></div></div>
+        <div class="svc"><div class="ic" contenteditable>💬</div><div><h4 contenteditable>Customer Success</h4><p contenteditable>Customers that thrive.</p></div></div>
+      </div>
+
+      <div class="p" style="width:99mm">
+        <div class="eyebrow" contenteditable>What we do</div>
+        <h2 contenteditable>Six functions, <span class="hl">one team.</span></h2>
+        <div class="svc"><div class="ic" contenteditable>📊</div><div><h4 contenteditable>Sales & Marketing</h4><p contenteditable>Demand that compounds.</p></div></div>
+        <div class="svc"><div class="ic" contenteditable>💰</div><div><h4 contenteditable>Finance & Admin</h4><p contenteditable>Move fast, stay sound.</p></div></div>
+        <div class="svc"><div class="ic" contenteditable>🛡️</div><div><h4 contenteditable>Trust & Teamwork</h4><p contenteditable>Our founding values.</p></div></div>
+      </div>
+
+      <div class="p soft" style="width:99mm;display:flex;flex-direction:column">
+        <div class="eyebrow" contenteditable>Why SGP</div>
+        <h2 contenteditable>Proven <span class="hl">at scale.</span></h2>
+        <div class="svc"><div class="ic" contenteditable>🚀</div><div><h4 contenteditable>50+ teams launched</h4><p contenteditable>Across six functions.</p></div></div>
+        <div class="svc"><div class="ic" contenteditable>⚡</div><div><h4 contenteditable>3× faster scaling</h4><p contenteditable>From seed to full team.</p></div></div>
+        <p class="lead" style="margin-top:auto" contenteditable>Ready to start? marketing@sgp-india.com</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================== GATE-FOLD =================== -->
+  <div class="secttl">Gate-Fold · two flaps open onto a wide center spread</div>
+
+  <div class="gate">
+    <div class="label">OUTSIDE  —  the two narrow flaps form the FRONT COVER (they meet in the middle when closed)</div>
+    <div class="page">
+      <div class="fold" style="left:74.25mm"></div><div class="fold" style="left:222.75mm"></div>
+      <div class="foldtag" style="left:74.25mm">fold in</div><div class="foldtag" style="left:222.75mm">fold in</div>
+
+      <!-- left cover flap -->
+      <div class="p cover" style="width:74.25mm">
+        <div class="blob" style="width:200px;height:200px;top:-80px;left:-70px"></div>
+        <div class="logo" contenteditable>S</div>
+        <h1 style="font-size:26px" contenteditable>Dedicated teams.</h1>
+        <div class="foot" contenteditable>SGP India</div>
+      </div>
+
+      <!-- center back (hidden inside when closed) -->
+      <div class="p soft" style="width:148.5mm;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
+        <div class="eyebrow" contenteditable>Back panel</div>
+        <h2 style="max-width:24ch" contenteditable>Trust & teamwork, in every engagement.</h2>
+        <p class="lead" style="max-width:46ch;margin-top:10px" contenteditable>marketing@sgp-india.com · www.sgp-india.com · Kadubeesanahalli, Bengaluru 560103</p>
+        <div class="qr"></div>
+      </div>
+
+      <!-- right cover flap -->
+      <div class="p gradp" style="width:74.25mm;text-align:right">
+        <div class="big" contenteditable>Real growth.</div>
+        <p contenteditable>Open the gates to see how we scale teams.</p>
+        <div class="foot" style="color:#fff;opacity:.9" contenteditable>Company Brochure →</div>
+      </div>
+    </div>
+
+    <div class="label">INSIDE  —  open both gates to reveal the full spread</div>
+    <div class="page">
+      <div class="fold" style="left:74.25mm"></div><div class="fold" style="left:222.75mm"></div>
+      <div class="foldtag" style="left:74.25mm">fold</div><div class="foldtag" style="left:222.75mm">fold</div>
+
+      <!-- left flap inner -->
+      <div class="p gradp" style="width:74.25mm">
+        <div class="big" style="font-size:22px" contenteditable>Seed.</div>
+        <p contenteditable>Stand up a dedicated team in weeks.</p>
+      </div>
+
+      <!-- center wide spread -->
+      <div class="p" style="width:148.5mm">
+        <div class="eyebrow" contenteditable>What we deliver</div>
+        <h2 style="font-size:26px" contenteditable>One partner across <span class="hl">six core functions.</span></h2>
+        <p class="lead" style="max-width:60ch" contenteditable>SGP India lets portfolio companies seed world-class teams, scale efficiently, and stay focused on their core competencies — all built on trust and teamwork.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px 22px;margin-top:6px">
+          <div class="svc"><div class="ic" contenteditable>⚙️</div><div><h4 contenteditable>R&amp;D & Engineering</h4><p contenteditable>Product & platform teams.</p></div></div>
+          <div class="svc"><div class="ic" contenteditable>💬</div><div><h4 contenteditable>Customer Success</h4><p contenteditable>Retention that lasts.</p></div></div>
+          <div class="svc"><div class="ic" contenteditable>📊</div><div><h4 contenteditable>Sales & Marketing</h4><p contenteditable>Compounding pipeline.</p></div></div>
+          <div class="svc"><div class="ic" contenteditable>💰</div><div><h4 contenteditable>Finance & Admin</h4><p contenteditable>Sound back-office.</p></div></div>
+        </div>
+      </div>
+
+      <!-- right flap inner -->
+      <div class="p soft" style="width:74.25mm;display:flex;flex-direction:column;justify-content:center">
+        <div class="big" style="font-family:'Space Grotesk';font-size:22px" contenteditable>Scale.</div>
+        <p class="lead" style="margin-top:8px" contenteditable>Flex up or down with your growth curve. Let's talk.</p>
+      </div>
+    </div>
+  </div>
+
+<script>
+  function printOnly(which){
+    document.body.classList.add(which==='z'?'only-z':'only-gate');
+    window.onafterprint = function(){
+      document.body.classList.remove('only-z','only-gate');
+      window.onafterprint=null;
+    };
+    window.print();
+  }
+</script>
+</body>
+</html>

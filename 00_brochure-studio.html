@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SGP Brochure Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#15103a;--violet:#6d28d9;--muted:#6b6794;
+    --grad:linear-gradient(135deg,#6d28d9 0%,#db2777 55%,#ff8a00 110%);}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Inter',sans-serif;color:var(--ink);background:#edeaf6;min-height:100vh;
+    display:flex;flex-direction:column;align-items:center;padding:48px 20px}
+  .wrap{width:100%;max-width:1000px}
+  .hero{background:var(--ink);color:#fff;border-radius:22px;padding:42px 40px;position:relative;
+    overflow:hidden;margin-bottom:34px}
+  .hero .blob{position:absolute;width:360px;height:360px;border-radius:50%;background:var(--grad);
+    top:-150px;right:-120px;opacity:.95}
+  .hero>*{position:relative;z-index:2}
+  .hero .tag{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#cfc8f0;margin-bottom:12px}
+  .hero h1{font-family:'Space Grotesk';font-size:40px;letter-spacing:-1px;line-height:1.05;max-width:16ch}
+  .hero p{font-size:15px;color:#cfc8f0;line-height:1.6;margin-top:14px;max-width:60ch}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .card{background:#fff;border-radius:18px;padding:26px;text-decoration:none;color:var(--ink);
+    box-shadow:0 10px 30px rgba(21,16,58,.1);border:1px solid #ece7fb;transition:.15s;display:block}
+  .card:hover{transform:translateY(-3px);box-shadow:0 16px 44px rgba(21,16,58,.18)}
+  .thumb{height:120px;border-radius:12px;margin-bottom:18px;display:flex;gap:5px;padding:14px;
+    background:#f6f3fd;border:1px solid #ece7fb;align-items:stretch}
+  .pn{flex:1;border-radius:5px;background:var(--grad);opacity:.92}
+  .pn.alt{background:var(--ink)}
+  .pn.soft{background:#d9cffa}
+  .card h3{font-family:'Space Grotesk';font-size:19px;margin-bottom:6px}
+  .card .meta{font-size:12px;color:var(--violet);font-weight:600;letter-spacing:.5px;
+    text-transform:uppercase;margin-bottom:8px}
+  .card p{font-size:13px;color:var(--muted);line-height:1.55}
+  .how{background:#fff;border-radius:18px;padding:26px 28px;margin-top:24px;border:1px solid #ece7fb}
+  .how h3{font-family:'Space Grotesk';font-size:16px;margin-bottom:12px}
+  .how ol{margin-left:18px;font-size:13.5px;line-height:1.9;color:#48446e}
+  @media(max-width:680px){.grid{grid-template-columns:1fr}.hero h1{font-size:30px}}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div class="blob"></div>
+      <div class="tag">SGP India · Brochure Studio</div>
+      <h1>Fancy product brochures, ready to print.</h1>
+      <p>Four bold, editable templates. Click any text right in your browser to edit, then Print → Save as PDF. All sized for A4 with fold guides marked.</p>
+    </div>
+
+    <div class="grid">
+      <a class="card" href="01_single-page-flyer.html">
+        <div class="thumb"><div class="pn"></div></div>
+        <div class="meta">A4 portrait · 1 panel</div>
+        <h3>Single-Page Flyer</h3>
+        <p>One-sided hero flyer with features, stats and a CTA band. Quickest to ship.</p>
+      </a>
+
+      <a class="card" href="02_bifold-brochure.html">
+        <div class="thumb"><div class="pn alt"></div><div class="pn"></div></div>
+        <div class="meta">A4 landscape · 4 panels</div>
+        <h3>Bi-Fold (2-Panel)</h3>
+        <p>Folded once. Front cover, back contact panel, and a two-panel inside spread.</p>
+      </a>
+
+      <a class="card" href="03_trifold-brochure.html">
+        <div class="thumb"><div class="pn soft"></div><div class="pn"></div><div class="pn alt"></div></div>
+        <div class="meta">A4 landscape · 6 panels</div>
+        <h3>Tri-Fold</h3>
+        <p>Classic letter fold. Cover, back, fold-in flap, plus a three-panel inside spread.</p>
+      </a>
+
+      <a class="card" href="04_zfold-gatefold-brochure.html">
+        <div class="thumb"><div class="pn"></div><div class="pn alt"></div><div class="pn soft"></div></div>
+        <div class="meta">A4 landscape · Z & gate</div>
+        <h3>Z-Fold & Gate-Fold</h3>
+        <p>Two premium layouts in one file: accordion Z-fold and a gate-fold that opens to a wide spread.</p>
+      </a>
+    </div>
+
+    <div class="how">
+      <h3>How to use</h3>
+      <ol>
+        <li>Open a template and click any text to edit it directly in the browser.</li>
+        <li>Replace the “S” logo box and contact details with your own.</li>
+        <li>Press the Print button (top-right), choose <b>Save as PDF</b>, margins <b>None</b>, background graphics <b>On</b>.</li>
+        <li>For folded formats, print <b>double-sided (flip on short edge)</b> so the inside aligns with the outside.</li>
+      </ol>
+    </div>
+  </div>
+</body>
+</html>

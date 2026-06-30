@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JADESCAN Dual Zone DFMD — A4 Flyer (Front & Back)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --or:#f7941d; --or-d:#e2680f; --or-dd:#c0560a; --amber:#fbb040;
+    --ink:#2b2b2b; --blue:#1b75bc; --red:#e8312a; --muted:#6c6c6c;
+    --soft:#fff6ec; --line:#f0ddc6;
+    --grad:linear-gradient(135deg,#fbb040 0%,#f7941d 45%,#e2680f 100%);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#ececec;font-family:'Inter',sans-serif;color:var(--ink);
+    display:flex;flex-direction:column;align-items:center;padding:28px 12px 60px}
+
+  .bar{position:sticky;top:0;z-index:20;display:flex;gap:10px;align-items:center;
+    background:#2b2b2b;color:#fff;padding:12px 18px;border-radius:14px;margin-bottom:24px;
+    box-shadow:0 10px 30px rgba(0,0,0,.25);flex-wrap:wrap;max-width:96vw}
+  .bar b{font-family:'Barlow Condensed';font-size:17px;letter-spacing:.5px}
+  .bar span{opacity:.75;font-size:12.5px}
+  .bar button{margin-left:auto;background:var(--grad);border:0;color:#fff;font-weight:700;
+    font-family:'Barlow Condensed';font-size:15px;letter-spacing:.5px;padding:10px 22px;border-radius:9px;cursor:pointer}
+  .label{align-self:flex-start;font-family:'Barlow Condensed';font-weight:600;color:#666;
+    font-size:14px;margin:6px 0 8px;letter-spacing:.5px;text-transform:uppercase}
+
+  .page{width:210mm;height:297mm;background:#fff;position:relative;overflow:hidden;
+    box-shadow:0 18px 60px rgba(0,0,0,.22);border-radius:4px;margin-bottom:30px}
+  h1,h2,h3,h4{font-family:'Barlow Condensed';letter-spacing:.3px}
+
+  /* JT logo */
+  .jt{font-family:'Barlow Condensed';font-weight:700;font-size:24px;line-height:1;display:inline-flex;align-items:center;gap:9px}
+  .jt .mk{width:42px;height:42px;border-radius:50%;background:#fff;display:grid;place-items:center;
+    color:var(--blue);font-style:italic;font-weight:700;font-size:21px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+  .jt .mk b{color:var(--or-d)}
+  .logobox{width:48px;height:48px;border-radius:11px;background:#fff;display:grid;place-items:center;
+    overflow:hidden;cursor:pointer;position:relative;flex:0 0 auto;box-shadow:0 2px 8px rgba(0,0,0,.15);
+    border:1.5px dashed #cdae86}
+  .logobox img{width:100%;height:100%;object-fit:contain;padding:5px;display:none}
+  .logobox .lt{font-family:'Barlow Condensed';font-weight:700;font-size:9.5px;letter-spacing:.8px;
+    color:var(--or-d);text-align:center;line-height:1.05;pointer-events:none}
+  .logobox.has img{display:block}
+  .logobox.has .lt{display:none}
+  .logobox.has{border-style:solid;border-color:transparent}
+  .tagline{font-family:'Barlow Condensed';font-weight:700;letter-spacing:1px}
+  .tagline .s{color:var(--red)}.tagline .t{color:var(--or-d)}
+
+  /* ============ FRONT ============ */
+  .hero{position:relative;background:var(--grad);color:#fff;padding:20mm 18mm 30mm;overflow:hidden}
+  .hero .swoop{position:absolute;width:680px;height:680px;border-radius:50%;
+    background:rgba(255,255,255,.10);bottom:-360px;right:-220px;z-index:0}
+  .hero .swoop2{position:absolute;width:380px;height:380px;border-radius:50%;
+    border:2px solid rgba(255,255,255,.22);top:-150px;left:-160px;z-index:0}
+  .hero>*{position:relative;z-index:2}
+  .hero .top{display:flex;align-items:center;justify-content:space-between}
+  .hero .jt .mk{background:#fff}
+  .madein{display:inline-flex;gap:7px;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.4);
+    border-radius:30px;padding:5px 14px;font-size:11.5px;font-weight:700;letter-spacing:1.5px}
+  .hero h1{font-size:74px;line-height:.85;margin-top:24px;text-shadow:0 3px 14px rgba(0,0,0,.18)}
+  .hero .pt{font-family:'Barlow Condensed';font-weight:600;font-size:30px;margin-top:8px}
+  .hero .pt2{font-size:15px;letter-spacing:.5px;opacity:.95;margin-top:2px}
+  .hero .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  .hero .chips span{background:rgba(255,255,255,.2);border-radius:6px;padding:6px 13px;font-size:13px;font-weight:600}
+  .herogrid{display:flex;gap:20px;align-items:flex-end;margin-top:24px}
+  .herotext{flex:1;min-width:0}
+  .herotext h1{margin-top:0}
+  .heroimg{flex:0 0 52mm;height:90mm;border-radius:16px;overflow:hidden;position:relative;cursor:pointer;
+    background:rgba(255,255,255,.14);border:2px dashed rgba(255,255,255,.55);
+    display:grid;place-items:center;box-shadow:0 12px 30px rgba(0,0,0,.18)}
+  .heroimg img{width:100%;height:100%;object-fit:cover;object-position:center;display:none}
+  .heroimg .ph{text-align:center;color:#fff;padding:12px;font-size:11.5px;line-height:1.5;pointer-events:none}
+  .heroimg .ph .big{font-size:30px;display:block;margin-bottom:6px}
+  .heroimg.has img{display:block}.heroimg.has .ph{display:none}
+  .heroimg.has{border-style:solid;border-color:rgba(255,255,255,.85)}
+
+  .body{padding:0 18mm 14mm}
+  .lead-wrap{display:flex;gap:22px;margin-top:-16mm;position:relative;z-index:5}
+  .lead-card{flex:1;background:#fff;border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.13);
+    padding:20px 22px;border-top:5px solid var(--or)}
+  .lead-card p{font-size:13px;line-height:1.6;color:#444}
+  .lead-card p+p{margin-top:9px}
+  .lead-card b{color:var(--or-dd)}
+
+  .india{display:inline-flex;align-items:center;gap:8px;background:var(--soft);border:1.5px solid var(--or);
+    color:var(--or-dd);border-radius:30px;padding:7px 16px;font-size:12.5px;font-weight:700;letter-spacing:.8px;margin:22px 0 6px}
+
+  .sechd{font-family:'Barlow Condensed';font-weight:700;font-size:26px;color:var(--ink);
+    margin:18px 0 14px;display:flex;align-items:center;gap:12px}
+  .sechd::after{content:"";flex:1;height:3px;background:linear-gradient(90deg,var(--or),transparent);border-radius:3px}
+
+  .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px 26px}
+  .fitem{display:flex;gap:12px;align-items:flex-start}
+  .fitem .ic{flex:0 0 auto;width:38px;height:38px;border-radius:10px;background:var(--grad);color:#fff;
+    display:grid;place-items:center;font-size:17px}
+  .fitem h4{font-size:14.5px;color:var(--ink);margin-bottom:1px;line-height:1.05}
+  .fitem p{font-size:11px;color:var(--muted);line-height:1.4}
+
+  /* ============ BACK ============ */
+  .bhead{background:var(--grad);color:#fff;padding:14mm 18mm;display:flex;align-items:center;justify-content:space-between}
+  .bhead .jt .mk{background:#fff}
+  .bhead h2{font-size:34px;line-height:.95}
+  .bhead .sub{font-size:13px;opacity:.95;margin-top:2px}
+  .bbody{padding:12mm 18mm 0}
+
+  table.spec{width:100%;border-collapse:collapse}
+  table.spec td{font-size:12px;padding:9px 14px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.35}
+  table.spec tr td:first-child{font-weight:700;color:var(--or-dd);width:38%;background:var(--soft)}
+  table.spec tr td:last-child{color:#444}
+  table.spec tr:first-child td{background:#2b2b2b;color:#fff;font-family:'Barlow Condensed';
+    font-size:15px;letter-spacing:.5px}
+  table.spec tr:first-child td:first-child{color:#fff}
+
+  .applics{margin-top:22px}
+  .applics .row{display:flex;flex-wrap:wrap;gap:9px;margin-top:10px}
+  .applics .row span{background:#fff;border:1.5px solid var(--line);border-radius:8px;padding:8px 14px;
+    font-size:12.5px;font-weight:600;color:var(--or-dd)}
+
+  .contact{position:absolute;left:0;right:0;bottom:0;background:#2b2b2b;color:#fff;padding:9mm 18mm;
+    display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+  .contact .ci{display:flex;gap:9px;align-items:center;font-size:12.5px}
+  .contact .ci .ic{width:30px;height:30px;border-radius:8px;background:var(--grad);display:grid;place-items:center;font-size:14px;flex:0 0 auto}
+  .contact .tg{margin-left:auto;text-align:right}
+  .contact .tg .tagline{font-size:22px;color:#fff}
+  .contact .tg .tagline .s{color:#ff7b6e}.contact .tg .tagline .t{color:var(--amber)}
+
+  [contenteditable]:focus{outline:2px dashed var(--or-d);outline-offset:2px;border-radius:3px}
+  .hero [contenteditable]:focus,.bhead [contenteditable]:focus,.contact [contenteditable]:focus{outline-color:#fff}
+
+  @media print{
+    @page{size:A4 portrait;margin:0}
+    body{background:#fff;padding:0}
+    .bar,.label{display:none}
+    .page{box-shadow:none;border-radius:0;margin:0;page-break-after:always}
+    .page:last-child{page-break-after:auto}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+  <div class="bar">
+    <b>JADESCAN · A4 Flyer (Front & Back)</b>
+    <span>A4 portrait · 2 pages, print double-sided (flip on long edge) · click any text to edit</span>
+    <button onclick="window.print()">⬇ Print / Save PDF</button>
+  </div>
+
+  <!-- ================= FRONT ================= -->
+  <div class="label">Front side</div>
+  <div class="page">
+    <div class="hero">
+      <div class="swoop"></div><div class="swoop2"></div>
+      <div class="top">
+        <div class="jt"><span class="logobox" onclick="document.getElementById('logoInput').click()"><img class="logo-img" alt="logo"><span class="lt">YOUR<br>LOGO</span></span><span contenteditable>Jade Techniques</span></div>
+        <span class="madein" contenteditable>★ MADE IN INDIA</span>
+      </div>
+      <div class="herogrid">
+        <div class="herotext">
+          <h1 contenteditable>JADESCAN</h1>
+          <div class="pt" contenteditable>Dual Zone DFMD</div>
+          <div class="pt2" contenteditable>Walk-Through Metal Detector</div>
+          <div class="chips">
+            <span contenteditable>Dual-Zone Detection</span>
+            <span contenteditable>Auto Calibration</span>
+            <span contenteditable>LCD Traffic Counter</span>
+            <span contenteditable>Battery Backup</span>
+          </div>
+        </div>
+
+        <div class="heroimg" id="prodImg" onclick="document.getElementById('prodImgInput').click()">
+          <img id="prodImgEl" alt="Product photo">
+          <div class="ph"><span class="big">＋</span>Click to add<br>product photo<br><small style="opacity:.8">(e.g. the gate image)</small></div>
+        </div>
+        <input type="file" id="prodImgInput" accept="image/*" style="display:none">
+        <input type="file" id="logoInput" accept="image/*" style="display:none">
+      </div>
+    </div>
+
+    <div class="body">
+      <div class="lead-wrap">
+        <div class="lead-card">
+          <p contenteditable><b>Jadescan Dual Zone DFMD</b> is a high-performance walk-through metal detector for modern security environments — airports, government buildings, industrial facilities, schools, stadiums and public events.</p>
+          <p contenteditable>Its advanced micro-controller architecture reliably detects ferrous and non-ferrous metals with excellent immunity to environmental interference. <b>Dual-zone detection</b> identifies whether an object is on the left or right side of the body, improving inspection efficiency and throughput.</p>
+        </div>
+      </div>
+
+      <div class="india" contenteditable>★ Completely MADE IN INDIA — in-house molds & assembly</div>
+
+      <div class="sechd" contenteditable>Key Features</div>
+      <div class="fgrid">
+        <div class="fitem"><div class="ic">⚙️</div><div><h4 contenteditable>Micro-Controller Core</h4><p contenteditable>Intelligent micro-controller based detection system.</p></div></div>
+        <div class="fitem"><div class="ic">⬄</div><div><h4 contenteditable>Dual-Zone Technology</h4><p contenteditable>Pinpoints left or right side of the body.</p></div></div>
+        <div class="fitem"><div class="ic">🎚️</div><div><h4 contenteditable>Adjustable Sensitivity</h4><p contenteditable>Fine-tune detection to your needs.</p></div></div>
+        <div class="fitem"><div class="ic">📶</div><div><h4 contenteditable>LED Bar Graph</h4><p contenteditable>Visual signal-strength indication.</p></div></div>
+        <div class="fitem"><div class="ic">🖥️</div><div><h4 contenteditable>LCD Traffic Display</h4><p contenteditable>Shows IN, OUT and balance traffic.</p></div></div>
+        <div class="fitem"><div class="ic">🔄</div><div><h4 contenteditable>Auto Calibration</h4><p contenteditable>No manual adjustment required.</p></div></div>
+        <div class="fitem"><div class="ic">🔊</div><div><h4 contenteditable>Piezo Audio Alarm</h4><p contenteditable>Clear, reliable audible alerts.</p></div></div>
+        <div class="fitem"><div class="ic">🔋</div><div><h4 contenteditable>Battery Backup</h4><p contenteditable>Wide 90–270V AC SMPS + rechargeable backup.</p></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= BACK ================= -->
+  <div class="label">Back side</div>
+  <div class="page">
+    <div class="bhead">
+      <div>
+        <h2 contenteditable>Technical Specifications</h2>
+        <div class="sub" contenteditable>JADESCAN — Dual Zone DFMD</div>
+      </div>
+      <div class="jt"><span class="logobox" onclick="document.getElementById('logoInput').click()"><img class="logo-img" alt="logo"><span class="lt">YOUR<br>LOGO</span></span></div>
+    </div>
+
+    <div class="bbody">
+      <table class="spec">
+        <tr><td contenteditable>Parameter</td><td contenteditable>Specification</td></tr>
+        <tr><td contenteditable>Detection Technology</td><td contenteditable>Continuous Wave Electromagnetic Detection</td></tr>
+        <tr><td contenteditable>Sensitivity</td><td contenteditable>Adjustable sensitivity level</td></tr>
+        <tr><td contenteditable>Calibration</td><td contenteditable>Fully automatic calibration system</td></tr>
+        <tr><td contenteditable>Display</td><td contenteditable>LCD display with traffic counter</td></tr>
+        <tr><td contenteditable>Indicators</td><td contenteditable>Audio alarm + LED signal-strength bar graph</td></tr>
+        <tr><td contenteditable>Traffic Counter</td><td contenteditable>Micro-controller based IN, OUT &amp; BALANCE counter</td></tr>
+        <tr><td contenteditable>Power Supply</td><td contenteditable>SMPS 90–270V AC</td></tr>
+        <tr><td contenteditable>Battery Backup</td><td contenteditable>12V / 7Ah lead-acid rechargeable battery</td></tr>
+        <tr><td contenteditable>Interference Protection</td><td contenteditable>High immunity to EMI from nearby equipment</td></tr>
+        <tr><td contenteditable>Construction</td><td contenteditable>Laminated sunmica side panels for easy installation</td></tr>
+        <tr><td contenteditable>Weight</td><td contenteditable>Approx. 40 Kg</td></tr>
+        <tr><td contenteditable>Warranty</td><td contenteditable>1 Year standard warranty</td></tr>
+      </table>
+
+      <div class="applics">
+        <div class="sechd" contenteditable>Ideal Applications</div>
+        <div class="row">
+          <span contenteditable>Airports</span><span contenteditable>Government Buildings</span>
+          <span contenteditable>Industrial Facilities</span><span contenteditable>Schools</span>
+          <span contenteditable>Stadiums</span><span contenteditable>Public Events</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact">
+      <div class="ci"><span class="ic">✆</span><span contenteditable>+91-9555 934078</span></div>
+      <div class="ci"><span class="ic">✉</span><span contenteditable>jadetechniques@gmail.com</span></div>
+      <div class="ci"><span class="ic">📍</span><span contenteditable>74-C, DSIDC Red Building, Jwalapuri, Udyog Nagar, New Delhi-110087</span></div>
+      <div class="tg"><div class="tagline">We <span class="s" contenteditable>SECURE</span> every <span class="t" contenteditable>STEP</span></div></div>
+    </div>
+  </div>
+
+<script>
+  (function(){
+    var input=document.getElementById('prodImgInput');
+    var box=document.getElementById('prodImg');
+    var img=document.getElementById('prodImgEl');
+    if(!input) return;
+    input.addEventListener('change',function(e){
+      var f=e.target.files&&e.target.files[0];
+      if(!f) return;
+      var r=new FileReader();
+      r.onload=function(){ img.src=r.result; box.classList.add('has'); };
+      r.readAsDataURL(f);
+    });
+
+    var logoInput=document.getElementById('logoInput');
+    if(logoInput){
+      logoInput.addEventListener('change',function(e){
+        var f=e.target.files&&e.target.files[0];
+        if(!f) return;
+        var r=new FileReader();
+        r.onload=function(){
+          document.querySelectorAll('.logo-img').forEach(function(el){ el.src=r.result; });
+          document.querySelectorAll('.logobox').forEach(function(el){ el.classList.add('has'); });
+        };
+        r.readAsDataURL(f);
+      });
+    }
+  })();
+</script>
+</body>
+</html>
