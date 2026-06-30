@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brochure Studio — Builder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<style>
+  :root{
+    --p:#f7941d; --a:#e2680f; --d:#2b2b2b; --p-rgb:247,148,29; --a-rgb:226,104,15;
+    --grad:linear-gradient(135deg,var(--p),var(--a));
+    --ui:#5b21b6; --uibg:#0f1117; --panel:#171a23; --panel2:#1f2430; --line:#2b3240;
+    --txt:#e7e9ee; --mut:#9aa3b2;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{font-family:'Inter',sans-serif;background:var(--uibg);color:var(--txt);overflow:hidden}
+
+  /* ============ APP SHELL ============ */
+  .topbar{height:58px;display:flex;align-items:center;gap:14px;padding:0 18px;background:var(--panel);
+    border-bottom:1px solid var(--line);position:relative;z-index:10}
+  .topbar .brand{font-family:'Barlow Condensed';font-weight:700;font-size:21px;letter-spacing:.5px;display:flex;align-items:center;gap:9px}
+  .topbar .dot{width:22px;height:22px;border-radius:6px;background:var(--grad)}
+  .topbar .sel{display:flex;align-items:center;gap:7px}
+  .topbar label{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:1px}
+  select,.topbar input[type=color]{background:var(--panel2);color:var(--txt);border:1px solid var(--line);
+    border-radius:8px;padding:7px 10px;font-size:13px;font-family:inherit;cursor:pointer}
+  input[type=color]{padding:2px;width:38px;height:34px}
+  .spacer{flex:1}
+  .btn{border:0;border-radius:9px;padding:9px 16px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit}
+  .btn.ghost{background:var(--panel2);color:var(--txt);border:1px solid var(--line)}
+  .btn.primary{background:var(--grad);color:#fff}
+  .btn:active{transform:translateY(1px)}
+
+  .main{display:flex;height:calc(100vh - 58px)}
+  .sidebar{width:380px;flex:0 0 380px;background:var(--panel);border-right:1px solid var(--line);
+    overflow-y:auto;padding:16px 16px 60px}
+  .previewpane{flex:1;overflow:auto;background:#3a3f4b;padding:26px 18px 60px;position:relative}
+
+  /* form */
+  .grp{border:1px solid var(--line);border-radius:12px;margin-bottom:12px;overflow:hidden;background:var(--panel2)}
+  .grp>summary{list-style:none;cursor:pointer;padding:12px 14px;font-family:'Barlow Condensed';
+    font-weight:700;font-size:15px;letter-spacing:.5px;display:flex;align-items:center;gap:8px;user-select:none}
+  .grp>summary::-webkit-details-marker{display:none}
+  .grp>summary::before{content:"▸";color:var(--p);transition:.15s}
+  .grp[open]>summary::before{transform:rotate(90deg)}
+  .grp .body{padding:4px 14px 14px}
+  .fld{margin-bottom:10px}
+  .fld label{display:block;font-size:11px;color:var(--mut);margin-bottom:4px;text-transform:uppercase;letter-spacing:.6px}
+  .fld input[type=text],.fld textarea{width:100%;background:var(--uibg);color:var(--txt);border:1px solid var(--line);
+    border-radius:8px;padding:8px 10px;font-size:13px;font-family:inherit}
+  .fld textarea{resize:vertical;min-height:70px;line-height:1.5}
+  .row2{display:flex;gap:8px}.row2>*{flex:1}
+  .listrow{display:flex;gap:6px;margin-bottom:6px;align-items:flex-start}
+  .listrow input{flex:1;background:var(--uibg);color:var(--txt);border:1px solid var(--line);border-radius:7px;padding:7px 9px;font-size:12.5px}
+  .listrow .x{flex:0 0 auto;width:30px;border:1px solid var(--line);background:var(--panel);color:#ff7b7b;border-radius:7px;cursor:pointer;font-size:15px}
+  .addbtn{background:transparent;border:1px dashed var(--line);color:var(--p);border-radius:8px;padding:7px;width:100%;cursor:pointer;font-size:12.5px;font-weight:600;margin-top:2px}
+  .uploadbtn{display:flex;align-items:center;gap:10px}
+  .thumb{width:46px;height:46px;border-radius:8px;border:1px solid var(--line);background:var(--uibg) center/contain no-repeat;flex:0 0 auto}
+  .uploadbtn .file{flex:1}
+  .hint{font-size:11px;color:var(--mut);line-height:1.5;margin-top:6px}
+  .clearlink{color:#ff9c9c;font-size:11px;cursor:pointer;text-decoration:underline;margin-left:auto}
+
+  /* preview head */
+  .previewhead{position:sticky;top:-26px;margin:-26px -18px 14px;padding:10px 18px;background:rgba(20,22,30,.85);
+    backdrop-filter:blur(6px);display:flex;align-items:center;gap:12px;z-index:5;border-bottom:1px solid var(--line)}
+  .previewhead .ttl{font-family:'Barlow Condensed';font-weight:700;font-size:15px}
+  .previewhead .sub{font-size:11.5px;color:var(--mut)}
+
+  #stageWrap{overflow:hidden}
+  #stage{margin:0 auto;width:fit-content;transform-origin:top center}
+
+  /* ============ SHEET / BROCHURE STYLES ============ */
+  .sheet{background:#fff;color:var(--d);position:relative;overflow:hidden;display:flex;
+    box-shadow:0 18px 50px rgba(0,0,0,.4);margin:0 auto 22px;font-family:'Inter',sans-serif}
+  .sheet.portrait{width:210mm;height:297mm;flex-direction:column}
+  .sheet.landscape{width:297mm;height:210mm}
+  .sheet h1,.sheet h2,.sheet h3,.sheet h4{font-family:'Barlow Condensed';letter-spacing:.3px}
+  .sheet .fold{position:absolute;top:0;bottom:0;width:0;border-left:1px dashed rgba(0,0,0,.25);z-index:9}
+  .sheet .foldtag{position:absolute;top:5px;transform:translateX(-50%);font-size:8.5px;letter-spacing:1px;
+    color:#999;background:#fff;padding:1px 6px;z-index:9;text-transform:uppercase}
+  .pnl{height:100%;position:relative;overflow:hidden;padding:13mm 12mm}
+
+  .logobox{width:46px;height:46px;border-radius:10px;background:#fff;display:grid;place-items:center;
+    overflow:hidden;flex:0 0 auto;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+  .logobox img{width:100%;height:100%;object-fit:contain;padding:5px}
+  .logobox .ini{font-family:'Barlow Condensed';font-weight:700;font-size:20px;color:var(--a)}
+  .brandrow{display:flex;align-items:center;gap:10px}
+  .brandrow .nm{font-family:'Barlow Condensed';font-weight:700;font-size:19px}
+
+  .cover{background:var(--grad);color:#fff}
+  .cover .swoop{position:absolute;width:120%;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.10);bottom:-70%;right:-40%;z-index:0}
+  .cover .swoop2{position:absolute;width:70%;aspect-ratio:1;border-radius:50%;border:2px solid rgba(255,255,255,.22);top:-30%;left:-30%;z-index:0}
+  .cover>*{position:relative;z-index:2}
+  .cover .nm{color:#fff}
+  .madein{display:inline-flex;gap:6px;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.4);
+    border-radius:30px;padding:4px 12px;font-size:10.5px;font-weight:700;letter-spacing:1.3px}
+  .cover .title{font-family:'Barlow Condensed';font-weight:700;line-height:.85;text-shadow:0 2px 12px rgba(0,0,0,.18)}
+  .cover .st{font-family:'Barlow Condensed';font-weight:600;margin-top:6px}
+  .cover .st2{opacity:.95;letter-spacing:.4px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chips span{background:rgba(255,255,255,.2);border-radius:5px;padding:5px 11px;font-size:11.5px;font-weight:600}
+  .heroimg{border-radius:14px;overflow:hidden;background:rgba(255,255,255,.14);border:2px dashed rgba(255,255,255,.5);
+    display:grid;place-items:center}
+  .heroimg img{width:100%;height:100%;object-fit:cover}
+  .heroimg .ph{color:#fff;font-size:11px;text-align:center;opacity:.85}
+
+  .eyebrow{display:inline-block;background:var(--grad);color:#fff;font-family:'Barlow Condensed';font-weight:600;
+    font-size:11.5px;letter-spacing:2px;text-transform:uppercase;padding:4px 12px;border-radius:5px;margin-bottom:10px}
+  .soft{background:rgba(var(--p-rgb),.07)}
+  .lead{font-size:11.3px;line-height:1.55;color:#444}.lead+.lead{margin-top:7px}
+  .lead b,.cb b{color:var(--a)}
+  .sechd{font-family:'Barlow Condensed';font-weight:700;color:var(--d);display:flex;align-items:center;gap:10px}
+  .sechd::after{content:"";flex:1;height:3px;background:linear-gradient(90deg,var(--p),transparent);border-radius:3px}
+  .india{display:inline-flex;align-items:center;gap:7px;background:rgba(var(--p-rgb),.09);border:1.5px solid var(--p);
+    color:var(--a);border-radius:30px;padding:5px 13px;font-size:11px;font-weight:700;letter-spacing:.6px}
+
+  .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px 22px}
+  .fitem{display:flex;gap:11px;align-items:flex-start}
+  .fitem .ic{flex:0 0 auto;width:34px;height:34px;border-radius:9px;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:15px;font-family:'Barlow Condensed';font-weight:700}
+  .fitem h4{font-size:13.5px;color:var(--d);line-height:1.05;margin-bottom:1px}
+  .fitem p{font-size:10.5px;color:#777;line-height:1.35}
+  ul.flist{list-style:none}
+  ul.flist li{font-size:11px;line-height:1.35;color:#454545;margin-bottom:7px;padding-left:16px;position:relative}
+  ul.flist li::before{content:"";position:absolute;left:0;top:5px;width:7px;height:7px;border-radius:2px;background:var(--a)}
+  ul.flist li b{color:var(--d)}
+
+  table.spec{width:100%;border-collapse:collapse}
+  table.spec td{font-size:10.5px;padding:6px 9px;border-bottom:1px solid rgba(var(--p-rgb),.18);vertical-align:top;line-height:1.3}
+  table.spec tr td:first-child{font-weight:700;color:var(--a);width:40%;background:rgba(var(--p-rgb),.07)}
+  table.spec tr td:last-child{color:#444}
+  table.spec tr.h td{background:var(--d);color:#fff;font-family:'Barlow Condensed';letter-spacing:.5px;font-size:13px}
+
+  .apps{display:flex;flex-wrap:wrap;gap:8px}
+  .apps span{background:#fff;border:1.5px solid rgba(var(--p-rgb),.3);border-radius:7px;padding:6px 12px;font-size:11.5px;font-weight:600;color:var(--a)}
+
+  .ci{display:flex;gap:11px;align-items:flex-start;margin-bottom:13px}
+  .ci .ic{flex:0 0 auto;width:34px;height:34px;border-radius:9px;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:15px}
+  .ci h4{font-size:13px;color:var(--a);margin-bottom:1px}
+  .ci p{font-size:11.5px;line-height:1.45;color:#4a4a4a}
+  .tagline{font-family:'Barlow Condensed';font-weight:700;letter-spacing:.8px}
+
+  .contactbar{background:var(--d);color:#fff;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .contactbar .ci{margin:0;align-items:center}.contactbar .ci p{color:#dfe2e8}
+  .contactbar .ci h4{display:none}
+  .contactbar .tg{margin-left:auto;font-size:19px}
+
+  /* ============ PRINT ============ */
+  @media print{
+    body{overflow:visible;background:#fff}
+    .topbar,.sidebar,.previewhead{display:none!important}
+    .main{display:block;height:auto}
+    .previewpane{overflow:visible;padding:0;background:#fff}
+    #stage{transform:none!important;width:auto}
+    #stageWrap{overflow:visible}
+    .sheet{box-shadow:none;margin:0;page-break-after:always;border-radius:0}
+    .sheet:last-child{page-break-after:auto}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand"><span class="dot"></span>Brochure Studio</div>
+    <div class="sel"><label>Format</label>
+      <select id="fmt">
+        <option value="single1">Single page (front)</option>
+        <option value="single2" selected>Single page (front + back)</option>
+        <option value="bifold">Bi-fold (4-panel)</option>
+        <option value="trifold">Tri-fold (6-panel)</option>
+        <option value="zfold">Z-fold (accordion)</option>
+        <option value="gatefold">Gate-fold</option>
+      </select>
+    </div>
+    <div class="sel"><label>Theme</label>
+      <select id="theme">
+        <option value="orange">Security Orange</option>
+        <option value="navy">Navy &amp; Gold</option>
+        <option value="purple">Bold Purple</option>
+        <option value="teal">Modern Teal</option>
+        <option value="crimson">Crimson</option>
+      </select>
+    </div>
+    <div class="sel"><label>Accent</label><input type="color" id="accent" value="#e2680f"></div>
+    <div class="spacer"></div>
+    <button class="btn ghost" id="importBtn">⇪ Import PDF</button>
+    <input type="file" id="pdfInput" accept="application/pdf" style="display:none">
+    <button class="btn primary" id="printBtn">⬇ Print / Save PDF</button>
+  </div>
+
+  <div class="main">
+    <div class="sidebar" id="form"><!-- form injected --></div>
+    <div class="previewpane">
+      <div class="previewhead">
+        <div><div class="ttl" id="phTitle">Preview</div><div class="sub" id="phSub"></div></div>
+        <div class="spacer"></div>
+        <div class="sub">Fold guides shown on screen only · print double-sided</div>
+      </div>
+      <div id="stageWrap"><div id="stage"></div></div>
+    </div>
+  </div>
+
+<script>
+/* =================== DATA MODEL =================== */
+var D = {
+  brand:"Jade Techniques", logo:"", footerTagline:"We SECURE every STEP",
+  title:"JADESCAN", subtitle:"Dual Zone DFMD", subtitle2:"Walk-Through Metal Detector",
+  madein:"★ MADE IN INDIA", blurb:"Korea-grade engineering, made in India — high-sensitivity walk-through detection for the world's most secure spaces.",
+  hero:"",
+  badges:["Dual-Zone Detection","Auto Calibration","LCD Traffic Counter","Battery Backup"],
+  overview:"Jadescan Dual Zone DFMD is a high-performance walk-through metal detector for modern security environments — airports, government buildings, industrial facilities, schools, stadiums and public events.\n\nIts advanced micro-controller architecture reliably detects ferrous and non-ferrous metals with excellent immunity to interference. Dual-zone detection identifies whether an object is on the left or right side of the body, improving inspection efficiency and throughput.",
+  india:"Completely MADE IN INDIA — in-house molds & assembly",
+  features:[
+    {t:"Micro-Controller Core", d:"Intelligent micro-controller based detection."},
+    {t:"Dual-Zone Technology", d:"Pinpoints left or right side of the body."},
+    {t:"Adjustable Sensitivity", d:"Fine-tune detection to your needs."},
+    {t:"LED Bar Graph", d:"Visual signal-strength indication."},
+    {t:"LCD Traffic Display", d:"Shows IN, OUT and balance traffic."},
+    {t:"Auto Calibration", d:"No manual adjustment required."},
+    {t:"Piezo Audio Alarm", d:"Clear, reliable audible alerts."},
+    {t:"Battery Backup", d:"Wide 90–270V AC SMPS + rechargeable backup."}
+  ],
+  specs:[
+    {k:"Detection Technology", v:"Continuous Wave Electromagnetic Detection"},
+    {k:"Sensitivity", v:"Adjustable sensitivity level"},
+    {k:"Calibration", v:"Fully automatic calibration system"},
+    {k:"Display", v:"LCD display with traffic counter"},
+    {k:"Indicators", v:"Audio alarm + LED signal-strength bar graph"},
+    {k:"Traffic Counter", v:"Micro-controller based IN, OUT & BALANCE counter"},
+    {k:"Power Supply", v:"SMPS 90–270V AC"},
+    {k:"Battery Backup", v:"12V / 7Ah lead-acid rechargeable battery"},
+    {k:"Interference Protection", v:"High immunity to EMI from nearby equipment"},
+    {k:"Construction", v:"Laminated sunmica side panels"},
+    {k:"Weight", v:"Approx. 40 Kg"},
+    {k:"Warranty", v:"1 Year standard warranty"}
+  ],
+  applications:["Airports","Government Buildings","Industrial Facilities","Schools","Stadiums","Public Events"],
+  phone:"+91-9555 934078", email:"jadetechniques@gmail.com", website:"www.jadetechniques.in",
+  address:"74-C, 3rd Floor, DSIDC Red Building, Jwalapuri, Udyog Nagar, New Delhi - 110087"
+};
+
+var THEMES={
+  orange:{p:"#f7941d",a:"#e2680f",d:"#2b2b2b"},
+  navy:{p:"#33425a",a:"#bfa06a",d:"#26313f"},
+  purple:{p:"#6d28d9",a:"#db2777",d:"#15103a"},
+  teal:{p:"#14b8a6",a:"#0f766e",d:"#134e4a"},
+  crimson:{p:"#ef4444",a:"#b91c1c",d:"#1f2937"}
+};
+
+/* =================== HELPERS =================== */
+function esc(s){return (s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function hexRgb(h){h=h.replace('#','');if(h.length===3)h=h.split('').map(function(c){return c+c}).join('');
+  var n=parseInt(h,16);return (n>>16&255)+","+(n>>8&255)+","+(n&255);}
+function applyTheme(){
+  var t=THEMES[document.getElementById('theme').value]||THEMES.orange;
+  var acc=document.getElementById('accent').value || t.a;
+  var r=document.documentElement.style;
+  r.setProperty('--p',t.p); r.setProperty('--a',acc); r.setProperty('--d',t.d);
+  r.setProperty('--p-rgb',hexRgb(t.p)); r.setProperty('--a-rgb',hexRgb(acc));
+}
+function logoHTML(){ return '<span class="logobox">'+(D.logo?'<img src="'+D.logo+'">':'<span class="ini">'+esc((D.brand||"L").trim().charAt(0).toUpperCase())+'</span>')+'</span>'; }
+function heroHTML(cls){ return '<div class="heroimg '+cls+'">'+(D.hero?'<img src="'+D.hero+'">':'<div class="ph">Product photo</div>')+'</div>'; }
+
+/* =================== COMPONENT BUILDERS =================== */
+function coverInner(opt){opt=opt||{};
+  return ''
+   +'<div class="brandrow">'+logoHTML()+'<span class="nm">'+esc(D.brand)+'</span>'
+     +(D.madein?'<span class="madein" style="margin-left:auto">'+esc(D.madein)+'</span>':'')+'</div>'
+   +'<div style="margin-top:'+(opt.tight?'14mm':'auto')+'">'
+   +'<div class="title" style="font-size:'+(opt.big?'62px':'46px')+'">'+esc(D.title)+'</div>'
+   +'<div class="st" style="font-size:'+(opt.big?'26px':'22px')+'">'+esc(D.subtitle)+'</div>'
+   +(D.subtitle2?'<div class="st2" style="font-size:13px;margin-top:2px">'+esc(D.subtitle2)+'</div>':'')
+   +(opt.blurb&&D.blurb?'<div class="lead" style="color:rgba(255,255,255,.92);max-width:34ch;margin-top:14px">'+esc(D.blurb)+'</div>':'')
+   +(opt.badges&&D.badges.length?'<div class="chips" style="margin-top:16px">'+D.badges.map(function(b){return '<span>'+esc(b)+'</span>';}).join('')+'</div>':'')
+   +(opt.web&&D.website?'<div style="margin-top:16px;font-size:12px;letter-spacing:1px;opacity:.95">'+esc(D.website)+'</div>':'')
+   +'</div>';
+}
+function featuresGrid(n){var fs=D.features.slice(0,n||8);
+  return '<div class="fgrid">'+fs.map(function(f){return '<div class="fitem"><div class="ic">▸</div><div><h4>'+esc(f.t)+'</h4>'+(f.d?'<p>'+esc(f.d)+'</p>':'')+'</div></div>';}).join('')+'</div>';}
+function featuresList(n){var fs=D.features.slice(0,n||99);
+  return '<ul class="flist">'+fs.map(function(f){return '<li><b>'+esc(f.t)+'</b>'+(f.d?' — '+esc(f.d):'')+'</li>';}).join('')+'</ul>';}
+function specsTable(n,header){var sp=D.specs.slice(0,n||99);
+  return '<table class="spec">'+(header?'<tr class="h"><td>Parameter</td><td>Specification</td></tr>':'')
+   +sp.map(function(s){return '<tr><td>'+esc(s.k)+'</td><td>'+esc(s.v)+'</td></tr>';}).join('')+'</table>';}
+function appsRow(){return '<div class="apps">'+D.applications.map(function(a){return '<span>'+esc(a)+'</span>';}).join('')+'</div>';}
+function contactBlocks(){return ''
+  +(D.phone?'<div class="ci"><div class="ic">✆</div><div><h4>Phone</h4><p>'+esc(D.phone)+'</p></div></div>':'')
+  +(D.email?'<div class="ci"><div class="ic">✉</div><div><h4>E-mail</h4><p>'+esc(D.email)+'</p></div></div>':'')
+  +(D.website?'<div class="ci"><div class="ic">🌐</div><div><h4>Website</h4><p>'+esc(D.website)+'</p></div></div>':'')
+  +(D.address?'<div class="ci"><div class="ic">📍</div><div><h4>Address</h4><p>'+esc(D.address)+'</p></div></div>':'');}
+function overviewParas(){return D.overview.split(/\n\s*\n/).map(function(p){return '<div class="lead">'+esc(p.trim())+'</div>';}).join('');}
+function tagline(big){if(!D.footerTagline)return '';return '<span class="tagline" style="font-size:'+(big||18)+'px">'+esc(D.footerTagline)+'</span>';}
+
+/* =================== FORMAT RENDERERS =================== */
+function fold(left,tag){return '<div class="fold" style="left:'+left+'"></div><div class="foldtag" style="left:'+left+'">'+(tag||'fold')+'</div>';}
+
+function renderSingleFront(withContact){
+  return '<div class="sheet portrait">'
+   +'<div class="cover" style="padding:18mm 16mm 22mm;position:relative"><div class="swoop"></div><div class="swoop2"></div>'
+     +'<div style="display:flex;gap:18px;position:relative;z-index:2">'
+       +'<div style="flex:1">'+coverInner({big:true,badges:true})+'</div>'
+       +heroHTML('')+'</div>'
+   +'</div>'
+   +'<div style="padding:16mm 16mm 0;flex:1;display:flex;flex-direction:column">'
+     +'<div class="eyebrow">Overview</div>'+overviewParas()
+     +(D.india?'<div class="india" style="margin:12px 0 4px">★ '+esc(D.india)+'</div>':'')
+     +'<div class="sechd" style="font-size:24px;margin:16px 0 12px">Key Features</div>'+featuresGrid(8)
+     +(withContact?'':'<div style="flex:1"></div>')
+   +'</div>'
+   +(withContact?'<div class="contactbar" style="padding:8mm 16mm">'+contactBlocks().replace(/<h4>.*?<\/h4>/g,'')+'<div class="tg">'+tagline(18)+'</div></div>':'')
+   +'</div>';
+}
+function renderSingleBack(){
+  return '<div class="sheet portrait">'
+   +'<div class="cover" style="padding:13mm 16mm;display:flex;align-items:center;justify-content:space-between"><div><div class="title" style="font-size:34px">Technical Specifications</div><div class="st2" style="font-size:13px">'+esc(D.title)+' — '+esc(D.subtitle)+'</div></div>'+logoHTML()+'</div>'
+   +'<div style="padding:12mm 16mm 0;flex:1">'+specsTable(99,true)
+     +'<div class="sechd" style="font-size:22px;margin:20px 0 10px">Ideal Applications</div>'+appsRow()
+   +'</div>'
+   +'<div class="contactbar" style="padding:8mm 16mm">'+contactBlocks().replace(/<h4>.*?<\/h4>/g,'')+'<div class="tg">'+tagline(18)+'</div></div>'
+   +'</div>';
+}
+function panelCover(){return '<div class="pnl cover" style="width:148.5mm;display:flex;flex-direction:column"><div class="swoop"></div><div class="swoop2"></div>'+coverInner({badges:true,web:true})+'</div>';}
+function panelContact(w){return '<div class="pnl soft" style="width:'+(w||'148.5mm')+';display:flex;flex-direction:column">'
+   +'<div class="brandrow" style="margin-bottom:8px">'+logoHTML()+'<span class="nm" style="color:var(--d)">'+esc(D.brand)+'</span></div>'
+   +'<div class="sechd" style="font-size:20px;margin:8px 0 14px">Get in touch</div>'+contactBlocks()
+   +'<div style="margin-top:auto;border-top:1px solid rgba(var(--p-rgb),.25);padding-top:12px;text-align:center">'+tagline(20)+'</div></div>';}
+function panelOverview(w){return '<div class="pnl" style="width:'+(w||'148.5mm')+'"><div class="eyebrow">Overview</div>'
+   +'<div class="sechd" style="font-size:24px;margin-bottom:10px">'+esc(D.title)+'</div>'+overviewParas()
+   +(D.india?'<div class="india" style="margin:10px 0 4px">★ '+esc(D.india)+'</div>':'')
+   +'<div class="sechd" style="font-size:18px;margin:14px 0 9px">Key Features</div>'+featuresList(99)+'</div>';}
+function panelSpecs(w){return '<div class="pnl" style="width:'+(w||'148.5mm')+'"><div class="eyebrow">Specifications</div>'
+   +'<div class="sechd" style="font-size:24px;margin-bottom:10px">Built to perform</div>'+specsTable(99,false)
+   +(D.applications.length?'<div class="sechd" style="font-size:16px;margin:14px 0 8px">Applications</div>'+appsRow():'')+'</div>';}
+
+function renderBifold(){
+  return ''
+  +'<div class="sheet landscape">'+fold('148.5mm')+panelContact()+panelCover()+'</div>'
+  +'<div class="sheet landscape">'+fold('148.5mm')+panelOverview()+panelSpecs()+'</div>';
+}
+function renderTrifoldLike(zfold){
+  var f1=zfold?'99mm':'97mm', f2=zfold?'198mm':'197mm';
+  var wL=zfold?'99mm':'97mm', wM='100mm', wR='100mm';
+  // outside: flap | back | cover
+  var flap='<div class="pnl cover" style="width:'+wL+';display:flex;flex-direction:column;justify-content:center"><div class="swoop"></div>'
+     +'<div style="position:relative;z-index:2"><div class="title" style="font-size:30px">'+esc(D.title)+'</div>'
+     +'<div class="lead" style="color:rgba(255,255,255,.95);margin-top:10px">'+esc(D.blurb||D.subtitle2||"")+'</div>'
+     +'<div style="margin-top:16px;font-size:10.5px;letter-spacing:2px;text-transform:uppercase;opacity:.85">Open to see more →</div></div></div>';
+  var outside='<div class="sheet landscape">'+fold(f1)+fold(f2)+flap+panelContact(wM)+panelCoverW(wR)+'</div>';
+  // inside: overview | features | specs
+  var inside='<div class="sheet landscape">'+fold(f1)+fold(f2)
+    +panelOverviewSlim(wL)+panelFeaturesSlim(wM)+panelSpecs(wR)+'</div>';
+  return outside+inside;
+}
+function panelCoverW(w){return '<div class="pnl cover" style="width:'+w+';display:flex;flex-direction:column"><div class="swoop"></div><div class="swoop2"></div>'+coverInner({badges:true,web:true})+'</div>';}
+function panelOverviewSlim(w){return '<div class="pnl" style="width:'+w+'"><div class="eyebrow">Overview</div>'
+   +'<div class="sechd" style="font-size:21px;margin-bottom:9px">'+esc(D.title)+'</div>'+overviewParas()
+   +(D.india?'<div class="india" style="margin-top:9px">★ '+esc(D.india)+'</div>':'')+'</div>';}
+function panelFeaturesSlim(w){return '<div class="pnl soft" style="width:'+w+'"><div class="eyebrow">Key Features</div>'+featuresList(99)+'</div>';}
+
+function renderGatefold(){
+  var f1='74.25mm', f2='222.75mm';
+  var outside='<div class="sheet landscape">'+fold(f1,'fold in')+fold(f2,'fold in')
+    +'<div class="pnl cover" style="width:74.25mm;display:flex;flex-direction:column"><div class="swoop"></div>'
+       +'<div class="brandrow">'+logoHTML()+'</div><div style="margin-top:auto"><div class="title" style="font-size:30px">'+esc(D.title)+'</div><div class="st" style="font-size:18px">'+esc(D.subtitle)+'</div></div></div>'
+    +panelContact('148.5mm')
+    +'<div class="pnl cover" style="width:74.25mm;display:flex;flex-direction:column;justify-content:center;text-align:right"><div class="swoop"></div>'
+       +'<div style="position:relative;z-index:2"><div class="title" style="font-size:24px">'+esc(D.subtitle2||"Walk-Through")+'</div><div class="lead" style="color:rgba(255,255,255,.95);margin-top:8px">'+esc(D.blurb||"")+'</div><div style="margin-top:14px;font-size:10px;letter-spacing:2px;text-transform:uppercase;opacity:.85">Open the gates →</div></div></div>'
+    +'</div>';
+  var inside='<div class="sheet landscape">'+fold(f1)+fold(f2)
+    +'<div class="pnl soft" style="width:74.25mm;display:flex;flex-direction:column;justify-content:center"><div class="eyebrow">Overview</div>'+overviewParas()+'</div>'
+    +'<div class="pnl" style="width:148.5mm"><div class="eyebrow">Key Features</div><div class="sechd" style="font-size:24px;margin-bottom:12px">One partner, full coverage</div>'+featuresGrid(8)+'</div>'
+    +'<div class="pnl soft" style="width:74.25mm;display:flex;flex-direction:column;justify-content:center"><div class="eyebrow">Specs</div>'+specsTable(8,false)+'</div>'
+    +'</div>';
+  return outside+inside;
+}
+
+var FORMATS={
+  single1:{name:"Single page · front only",orient:"portrait",fn:function(){return renderSingleFront(true);}},
+  single2:{name:"Single page · front + back",orient:"portrait",fn:function(){return renderSingleFront(false)+renderSingleBack();}},
+  bifold:{name:"Bi-fold · 4 panels",orient:"landscape",fn:renderBifold},
+  trifold:{name:"Tri-fold · 6 panels",orient:"landscape",fn:function(){return renderTrifoldLike(false);}},
+  zfold:{name:"Z-fold · accordion",orient:"landscape",fn:function(){return renderTrifoldLike(true);}},
+  gatefold:{name:"Gate-fold",orient:"landscape",fn:renderGatefold}
+};
+
+/* =================== RENDER + FIT =================== */
+var pageStyle=document.createElement('style');document.head.appendChild(pageStyle);
+function render(){
+  applyTheme();
+  var key=document.getElementById('fmt').value, F=FORMATS[key];
+  document.getElementById('stage').innerHTML=F.fn();
+  document.getElementById('phTitle').textContent=F.name;
+  document.getElementById('phSub').textContent=(F.orient==='portrait'?'A4 portrait':'A4 landscape')+' · '+document.querySelectorAll('#stage .sheet').length+' sheet(s)';
+  pageStyle.textContent='@media print{@page{size:A4 '+F.orient+';margin:0}}';
+  fit();
+}
+function fit(){
+  var stage=document.getElementById('stage'), pane=document.querySelector('.previewpane');
+  stage.style.transform='none';
+  var w=stage.offsetWidth, h=stage.offsetHeight;
+  if(!w)return;
+  var s=Math.min(1,(pane.clientWidth-40)/w);
+  stage.style.transform='scale('+s+')';
+  document.getElementById('stageWrap').style.height=(h*s)+'px';
+}
+window.addEventListener('resize',fit);
+
+/* =================== FORM UI =================== */
+function el(tag,attrs,html){var e=document.createElement(tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(html!=null)e.innerHTML=html;return e;}
+function field(label,key,ta){
+  var f=el('div',{class:'fld'});
+  f.appendChild(el('label',{},label));
+  var i=ta?el('textarea',{}):el('input',{type:'text'});
+  i.value=D[key]||''; i.addEventListener('input',function(){D[key]=i.value;render();});
+  f.appendChild(i);return f;
+}
+function imgField(label,key,multi){
+  var f=el('div',{class:'fld'});f.appendChild(el('label',{},label));
+  var wrap=el('div',{class:'uploadbtn'});
+  var th=el('div',{class:'thumb'});if(D[key])th.style.backgroundImage='url('+D[key]+')';
+  var inp=el('input',{type:'file',accept:'image/*',class:'file'});
+  inp.addEventListener('change',function(e){var fl=e.target.files[0];if(!fl)return;var r=new FileReader();
+    r.onload=function(){D[key]=r.result;th.style.backgroundImage='url('+r.result+')';render();};r.readAsDataURL(fl);});
+  wrap.appendChild(th);wrap.appendChild(inp);
+  if(D[key]){var c=el('span',{class:'clearlink'},'clear');c.onclick=function(){D[key]='';th.style.backgroundImage='';inp.value='';render();};wrap.appendChild(c);}
+  f.appendChild(wrap);return f;
+}
+function csvField(label,key){
+  var f=el('div',{class:'fld'});f.appendChild(el('label',{},label+' (comma-separated)'));
+  var i=el('input',{type:'text'});i.value=(D[key]||[]).join(', ');
+  i.addEventListener('input',function(){D[key]=i.value.split(',').map(function(s){return s.trim();}).filter(Boolean);render();});
+  f.appendChild(i);return f;
+}
+function listEditor(label,key,fields){
+  var f=el('div',{class:'fld'});f.appendChild(el('label',{},label));
+  var holder=el('div',{});
+  function redraw(){holder.innerHTML='';D[key].forEach(function(item,idx){
+    var row=el('div',{class:'listrow'});
+    fields.forEach(function(fl){var inp=el('input',{type:'text',placeholder:fl.ph});inp.value=item[fl.k]||'';
+      inp.addEventListener('input',function(){item[fl.k]=inp.value;render();});row.appendChild(inp);});
+    var x=el('button',{class:'x'},'×');x.onclick=function(){D[key].splice(idx,1);redraw();render();};row.appendChild(x);
+    holder.appendChild(row);
+  });}
+  redraw();
+  f.appendChild(holder);
+  var add=el('button',{class:'addbtn'},'+ Add');add.onclick=function(){var o={};fields.forEach(function(fl){o[fl.k]='';});D[key].push(o);redraw();render();};
+  f.appendChild(add);return f;
+}
+function group(title,open,nodes){var d=el('details',{class:'grp'});if(open)d.setAttribute('open','');
+  d.appendChild(el('summary',{},title));var b=el('div',{class:'body'});nodes.forEach(function(n){b.appendChild(n);});d.appendChild(b);return d;}
+
+function buildForm(){
+  var f=document.getElementById('form');f.innerHTML='';
+  f.appendChild(group('Brand & Logo',true,[field('Company name','brand'),imgField('Logo','logo'),field('Footer tagline','footerTagline')]));
+  f.appendChild(group('Cover',true,[field('Product title','title'),field('Subtitle','subtitle'),field('Subtitle line 2','subtitle2'),field('Badge / "Made in" line','madein'),field('Cover blurb','blurb',true),imgField('Product photo','hero'),csvField('Cover chips','badges')]));
+  f.appendChild(group('Overview',false,[field('Overview (blank line = new paragraph)','overview',true),field('Highlight callout','india')]));
+  f.appendChild(group('Features',false,[listEditor('Feature list','features',[{k:'t',ph:'Title'},{k:'d',ph:'Description'}])]));
+  f.appendChild(group('Specifications',false,[listEditor('Spec rows','specs',[{k:'k',ph:'Parameter'},{k:'v',ph:'Value'}])]));
+  f.appendChild(group('Applications',false,[csvField('Applications','applications')]));
+  f.appendChild(group('Contact',false,[field('Phone','phone'),field('Email','email'),field('Website','website'),field('Address','address',true)]));
+}
+
+/* =================== PDF IMPORT =================== */
+document.getElementById('importBtn').onclick=function(){document.getElementById('pdfInput').click();};
+document.getElementById('pdfInput').onchange=function(e){
+  var file=e.target.files[0];if(!file)return;
+  var btn=document.getElementById('importBtn');btn.textContent='Reading…';
+  var fr=new FileReader();
+  fr.onload=function(){
+    pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    pdfjsLib.getDocument({data:fr.result}).promise.then(function(pdf){
+      var lines=[]; var chain=Promise.resolve();
+      for(var p=1;p<=pdf.numPages;p++){(function(pn){chain=chain.then(function(){return pdf.getPage(pn).then(function(pg){return pg.getTextContent().then(function(tc){
+        var cur=null,lastY=null;
+        tc.items.forEach(function(it){var y=it.transform[5];
+          if(lastY===null||Math.abs(y-lastY)>4){if(cur&&cur.trim())lines.push(cur.trim());cur=it.str;}else{cur+=it.str;}
+          lastY=y;});
+        if(cur&&cur.trim())lines.push(cur.trim());
+      });});});})(p);}
+      chain.then(function(){parseLines(lines);btn.textContent='⇪ Import PDF';});
+    }).catch(function(err){alert('Could not read PDF: '+err.message);btn.textContent='⇪ Import PDF';});
+  };
+  fr.readAsArrayBuffer(file);
+};
+function parseLines(lines){
+  lines=lines.filter(function(l){return l && l.length>1 && !/^www\.|^page \d+/i.test(l)===false || l.length>1;});
+  lines=lines.filter(function(l){return l.replace(/\s/g,'').length>1;});
+  var feats=[],specs=[],paras=[],title=null,sub=null;
+  var bullet=/^[■▪•●·–—\-\*]\s*/;
+  lines.forEach(function(l){
+    if(!title){title=l;return;}
+    if(!sub && l.length<46 && /detector|scan|gate|system|series|model|metal/i.test(l)){sub=l;return;}
+    if(bullet.test(l)){feats.push({t:l.replace(bullet,'').trim(),d:''});return;}
+    var m=l.match(/^([A-Z][A-Za-z0-9 \/&\-]{2,34}?)\s*[:–]\s+(.{2,})$/);
+    if(m){specs.push({k:m[1].trim(),v:m[2].trim()});return;}
+    if(l.length>70){paras.push(l);return;}
+  });
+  if(title)D.title=title;
+  if(sub)D.subtitle=sub;
+  if(paras.length)D.overview=paras.join('\n\n');
+  if(feats.length)D.features=feats;
+  if(specs.length)D.specs=specs;
+  buildForm();render();
+  alert('Imported "'+(title||'PDF')+'".\n\nFound: '+feats.length+' features, '+specs.length+' spec rows, '+paras.length+' paragraphs.\n\nAuto-import is best-effort — review and tidy the fields on the left, then add your logo, photo, contact details and theme.');
+}
+
+/* =================== WIRE UP =================== */
+document.getElementById('fmt').addEventListener('change',render);
+document.getElementById('theme').addEventListener('change',function(){
+  var t=THEMES[this.value]||THEMES.orange;document.getElementById('accent').value=t.a;render();});
+document.getElementById('accent').addEventListener('input',render);
+document.getElementById('printBtn').onclick=function(){window.print();};
+
+buildForm();render();
+setTimeout(fit,300); // after fonts load
+</script>
+</body>
+</html>
